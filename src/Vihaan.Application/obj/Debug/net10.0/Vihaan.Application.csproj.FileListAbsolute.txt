@@ -1,0 +1,16 @@
+/workspaces/VihaanHomeServices/src/Vihaan.Application/bin/Debug/net10.0/Vihaan.Application.deps.json
+/workspaces/VihaanHomeServices/src/Vihaan.Application/bin/Debug/net10.0/Vihaan.Application.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Application/bin/Debug/net10.0/Vihaan.Application.pdb
+/workspaces/VihaanHomeServices/src/Vihaan.Application/bin/Debug/net10.0/Vihaan.Domain.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Application/bin/Debug/net10.0/Vihaan.Domain.pdb
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.csproj.AssemblyReference.cache
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.AssemblyInfoInputs.cache
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.AssemblyInfo.cs
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.csproj.CoreCompileInputs.cache
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.sourcelink.json
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.A.6C1EFF8B.Up2Date
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/refint/Vihaan.Application.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/Vihaan.Application.pdb
+/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/Debug/net10.0/ref/Vihaan.Application.dll

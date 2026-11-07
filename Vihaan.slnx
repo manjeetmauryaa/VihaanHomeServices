@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vihaan.API/Vihaan.API.csproj" />
+    <Project Path="src/Vihaan.Application/Vihaan.Application.csproj" />
+    <Project Path="src/Vihaan.Domain/Vihaan.Domain.csproj" />
+    <Project Path="src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj" />
+  </Folder>
+</Solution>

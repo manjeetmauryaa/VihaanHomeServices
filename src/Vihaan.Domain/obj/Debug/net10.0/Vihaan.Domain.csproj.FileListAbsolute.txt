@@ -1,0 +1,12 @@
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.deps.json
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.pdb
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.AssemblyInfoInputs.cache
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.AssemblyInfo.cs
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.csproj.CoreCompileInputs.cache
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.sourcelink.json
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/refint/Vihaan.Domain.dll
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.pdb
+/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/ref/Vihaan.Domain.dll
