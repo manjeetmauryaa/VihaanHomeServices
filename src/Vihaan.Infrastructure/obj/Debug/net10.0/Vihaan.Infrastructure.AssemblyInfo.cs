@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Vihaan.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+abaf55777049090f3e8a56442fddf156b4f89f55")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a935087f4916bfd76221e05d8574f57bf9afd06")]
 [assembly: System.Reflection.AssemblyProductAttribute("Vihaan.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Vihaan.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

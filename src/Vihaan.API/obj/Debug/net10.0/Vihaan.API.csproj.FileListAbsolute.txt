@@ -9,8 +9,10 @@
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Azure.Core.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Azure.Identity.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Humanizer.dll
+/workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.Bcl.AsyncInterfaces.dll
+/workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.Build.Framework.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.CodeAnalysis.dll
 /workspaces/VihaanHomeServices/src/Vihaan.API/bin/Debug/net10.0/Microsoft.CodeAnalysis.CSharp.dll

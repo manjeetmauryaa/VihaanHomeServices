@@ -14,4 +14,6 @@ public class ServiceCategory
     public bool IsActive { get; set; } = true;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public ICollection<Service> Services { get; set; } = new List<Service>();
 }
