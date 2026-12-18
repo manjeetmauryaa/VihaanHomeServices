@@ -2,6 +2,7 @@
 import {
   View,
   Text,
+  Image,
   StyleSheet,
   ActivityIndicator,
   TouchableOpacity
@@ -12,7 +13,28 @@ import { useEffect, useState } from "react";
 import { useLocalSearchParams,useRouter } from "expo-router";
 import { getServices, ServiceItem } from "../../services/api";
 
-
+function getServiceImage(id: number) {
+  switch (id) {
+    case 1:
+      return require("../../../assets/images/services/tap-repair.jpg");
+    case 2:
+      return require("../../../assets/images/services/pipe-installation.jpg");
+    case 3:
+      return require("../../../assets/images/services/fan-installation.jpg");
+    case 4:
+      return require("../../../assets/images/services/switch-repair.jpg");
+    case 5:
+      return require("../../../assets/images/services/bathroom-cleaning.jpg");
+    case 6:
+      return require("../../../assets/images/services/full-home-cleaning.jpg");
+    case 7:
+      return require("../../../assets/images/services/ac-general-service.jpg");
+    case 8:
+      return require("../../../assets/images/services/ac-repair.jpg");
+    default:
+      return require("../../../assets/images/services/tap-repair.jpg");
+  }
+}
 export default function ServiceDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
@@ -64,6 +86,11 @@ export default function ServiceDetailsScreen() {
 
   return (
     <View style={styles.container}>
+      <Image
+  source={getServiceImage(service.id)}
+  style={styles.serviceImage}
+  resizeMode="cover"
+/>
       <Text style={styles.brand}>VIHAAN</Text>
 
       <Text style={styles.title}>{service.name}</Text>
@@ -156,5 +183,12 @@ bookButtonText: {
   color: "white",
   fontSize: 17,
   fontWeight: "bold",
+},
+serviceImage: {
+  width: "100%",
+  height: 230,
+  borderRadius: 18,
+  marginBottom: 20,
+  backgroundColor: "#E7ECF3",
 },
 });

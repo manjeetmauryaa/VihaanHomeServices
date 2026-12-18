@@ -355,6 +355,12 @@ export interface CustomerBooking {
   createdAt: string;
 }
 
+export interface BookingStatusHistory {
+  status: string;
+  changedAt: string;
+  changedByRole: string | null;
+}
+
 export interface CustomerNotification {
   id: number;
   bookingId: number | null;
@@ -445,6 +451,36 @@ export async function markNotificationAsRead(
   }
 }
 
+
+export async function markAllNotificationsAsRead(): Promise<number> {
+  const accessToken = await getAccessToken();
+
+  if (!accessToken) {
+    throw new Error("Please login to update notifications.");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/notifications/read-all`,
+    {
+      method: "PUT",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Unable to mark all notifications as read: ${response.status}`
+    );
+  }
+
+  const data: { updatedCount: number } = await response.json();
+
+  return data.updatedCount;
+}
+
 export async function getMyBookings(): Promise<CustomerBooking[]> {
   const accessToken = await getAccessToken();
 
@@ -505,7 +541,35 @@ export async function getBookingById(
 
   return response.json() as Promise<CustomerBooking>;
 }
+export async function getBookingStatusHistory(
+  bookingId: number
+): Promise<BookingStatusHistory[]> {
+  const accessToken = await getAccessToken();
 
+  if (!accessToken) {
+    throw new Error("Please login to view booking history.");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/bookings/${bookingId}/status-history`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(
+      `Unable to load booking history: ${response.status} - ${errorText}`
+    );
+  }
+
+  return response.json() as Promise<BookingStatusHistory[]>;
+}
 export async function cancelBooking(
   bookingId: number
 ): Promise<void> {

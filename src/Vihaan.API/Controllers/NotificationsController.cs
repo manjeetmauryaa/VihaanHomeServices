@@ -100,6 +100,36 @@ public class NotificationsController : ControllerBase
         });
     }
 
+    // PUT: api/notifications/read-all
+[HttpPut("read-all")]
+public async Task<IActionResult> MarkAllAsRead()
+{
+    var customerIdClaim = User.FindFirstValue(
+        ClaimTypes.NameIdentifier);
+
+    if (!int.TryParse(customerIdClaim, out var customerId))
+        return Unauthorized();
+
+    var unreadNotifications = await _context.CustomerNotifications
+        .Where(n =>
+            n.CustomerId == customerId &&
+            !n.IsRead)
+        .ToListAsync();
+
+    foreach (var notification in unreadNotifications)
+    {
+        notification.IsRead = true;
+    }
+
+    await _context.SaveChangesAsync();
+
+    return Ok(new
+    {
+        message = "All notifications marked as read.",
+        updatedCount = unreadNotifications.Count
+    });
+}
+
     // POST: api/notifications/push-token
 [HttpPost("push-token")]
 public async Task<IActionResult> RegisterPushToken(

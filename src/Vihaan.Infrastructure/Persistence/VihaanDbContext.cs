@@ -24,6 +24,9 @@ public class VihaanDbContext : DbContext
     public DbSet<ServiceBooking> ServiceBookings =>
         Set<ServiceBooking>();
 
+        public DbSet<BookingStatusHistory> BookingStatusHistories =>
+    Set<BookingStatusHistory>();
+
         public DbSet<Professional> Professionals =>
     Set<Professional>();
 
@@ -193,6 +196,24 @@ modelBuilder.Entity<ServiceBooking>()
     .WithMany()
     .HasForeignKey(b => b.CustomerAddressId)
     .OnDelete(DeleteBehavior.Restrict);
+
+    // Booking and BookingStatusHistory relationship
+modelBuilder.Entity<BookingStatusHistory>()
+    .HasOne(h => h.Booking)
+    .WithMany()
+    .HasForeignKey(h => h.BookingId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+modelBuilder.Entity<BookingStatusHistory>()
+    .Property(h => h.Status)
+    .HasMaxLength(30);
+
+modelBuilder.Entity<BookingStatusHistory>()
+    .Property(h => h.ChangedByRole)
+    .HasMaxLength(30);
+
+modelBuilder.Entity<BookingStatusHistory>()
+    .HasIndex(h => new { h.BookingId, h.ChangedAt });
     }
 
     

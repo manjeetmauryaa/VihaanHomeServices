@@ -20,6 +20,7 @@ import {
 import {
   getNotifications,
   markNotificationAsRead,
+  markAllNotificationsAsRead,
   CustomerNotification,
 } from "../services/api";
 
@@ -30,6 +31,7 @@ export default function NotificationsScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [markingAll, setMarkingAll] = useState(false);
 
   const loadNotifications = async () => {
     try {
@@ -57,6 +59,30 @@ export default function NotificationsScreen() {
     loadNotifications();
   };
 
+  const handleMarkAllAsRead = async () => {
+  try {
+    setMarkingAll(true);
+    setError("");
+
+    await markAllNotificationsAsRead();
+
+    setNotifications((current) =>
+      current.map((item) => ({
+        ...item,
+        isRead: true,
+      }))
+    );
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Unable to mark all notifications as read."
+    );
+  } finally {
+    setMarkingAll(false);
+  }
+};
+
   const handleNotificationPress = async (item: CustomerNotification) => {
     if (!item.isRead) {
       try {
@@ -76,7 +102,12 @@ export default function NotificationsScreen() {
     }
 
     if (item.bookingId) {
-      router.push(`/booking/${item.bookingId}`);
+      router.push({
+  pathname: "/booking-details/[id]",
+  params: {
+    id: String(item.bookingId),
+  },
+});
     }
   };
 
@@ -117,6 +148,30 @@ export default function NotificationsScreen() {
         }
       >
         <Text style={styles.sectionTitle}>Recent Notifications</Text>
+
+        {!loading && notifications.some((item) => !item.isRead) && (
+  <TouchableOpacity
+    onPress={handleMarkAllAsRead}
+    disabled={markingAll}
+    style={{
+      alignSelf: "flex-end",
+      paddingVertical: 10,
+      paddingHorizontal: 14,
+      marginBottom: 12,
+      backgroundColor: "#EAF1FA",
+      borderRadius: 8,
+      opacity: markingAll ? 0.6 : 1,
+    }}
+  >
+    {markingAll ? (
+      <ActivityIndicator size="small" color="#142B52" />
+    ) : (
+      <Text style={{ color: "#142B52", fontWeight: "600" }}>
+        Mark All as Read
+      </Text>
+    )}
+  </TouchableOpacity>
+)}
 
         {loading ? (
           <ActivityIndicator size="large" color="#102542" />
@@ -181,7 +236,7 @@ export default function NotificationsScreen() {
           <View style={styles.emptyNote}>
             <Info size={18} color="#888" />
             <Text style={styles.emptyText}>
-              Tap a notification to mark it as read and open its booking.
+              Tap a notification to view its booking details, or use Mark All as Read to clear all unread notifications.
             </Text>
           </View>
         )}
