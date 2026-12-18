@@ -106,6 +106,17 @@ public async Task<IActionResult> CreateBooking(
 
     await _context.ServiceBookings.AddAsync(newBooking);
     await _context.SaveChangesAsync();
+    await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = newBooking.Id,
+        Status = newBooking.Status.ToString(),
+        ChangedAt = newBooking.CreatedAt,
+        ChangedByRole = "Customer"
+    }
+);
+
+await _context.SaveChangesAsync();
 
     await CreateNotificationAsync(
         customer.Id,
@@ -196,6 +207,43 @@ ProfessionalProfileImageUrl = b.Professional != null
 
         return Ok(booking);
     }
+
+    // GET: api/bookings/1/status-history
+// Customer can view history of their own booking.
+
+[Authorize(Roles = "Customer")]
+[HttpGet("{id:int}/status-history")]
+public async Task<IActionResult> GetBookingStatusHistory(int id)
+{
+    var customerIdClaim = User.FindFirstValue(
+        ClaimTypes.NameIdentifier
+    );
+
+    if (!int.TryParse(customerIdClaim, out var customerId))
+        return Unauthorized();
+
+    var bookingExists = await _context.ServiceBookings
+        .AnyAsync(b =>
+            b.Id == id &&
+            b.CustomerId == customerId);
+
+    if (!bookingExists)
+        return NotFound("Booking not found.");
+
+    var history = await _context.BookingStatusHistories
+        .AsNoTracking()
+        .Where(h => h.BookingId == id)
+        .OrderBy(h => h.ChangedAt)
+        .Select(h => new
+        {
+            h.Status,
+            h.ChangedAt,
+            h.ChangedByRole
+        })
+        .ToListAsync();
+
+    return Ok(history);
+}
 
     // GET: api/bookings/customer/1
     // Customer can view only their own booking history.
@@ -314,9 +362,19 @@ public async Task<IActionResult> GetAllBookings()
             });
         }
 
-        booking.Status = request.Status;
+       booking.Status = request.Status;
 
-        await _context.SaveChangesAsync();
+await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = booking.Id,
+        Status = booking.Status.ToString(),
+        ChangedAt = DateTime.UtcNow,
+        ChangedByRole = "Admin"
+    }
+);
+
+await _context.SaveChangesAsync();
 
         if (booking.Status == BookingStatus.Confirmed)
 {
@@ -401,10 +459,20 @@ else if (booking.Status == BookingStatus.Cancelled)
         }
 
         booking.ProfessionalId = professional.Id;
-        booking.AssignedAt = DateTime.UtcNow;
-        booking.Status = BookingStatus.Assigned;
+booking.AssignedAt = DateTime.UtcNow;
+booking.Status = BookingStatus.Assigned;
 
-        await _context.SaveChangesAsync();
+await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = booking.Id,
+        Status = booking.Status.ToString(),
+        ChangedAt = booking.AssignedAt.Value,
+        ChangedByRole = "Admin"
+    }
+);
+
+await _context.SaveChangesAsync();
         await CreateNotificationAsync(
     booking.CustomerId,
     booking.Id,
@@ -450,9 +518,19 @@ else if (booking.Status == BookingStatus.Cancelled)
         if (booking.Status != BookingStatus.Assigned)
             return BadRequest("Only assigned bookings can be started.");
 
-        booking.Status = BookingStatus.InProgress;
+       booking.Status = BookingStatus.InProgress;
 
-        await _context.SaveChangesAsync();
+await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = booking.Id,
+        Status = booking.Status.ToString(),
+        ChangedAt = DateTime.UtcNow,
+        ChangedByRole = "Professional"
+    }
+);
+
+await _context.SaveChangesAsync();
 
         await CreateNotificationAsync(
     booking.CustomerId,
@@ -497,7 +575,17 @@ else if (booking.Status == BookingStatus.Cancelled)
 
         booking.Status = BookingStatus.Completed;
 
-        await _context.SaveChangesAsync();
+await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = booking.Id,
+        Status = booking.Status.ToString(),
+        ChangedAt = DateTime.UtcNow,
+        ChangedByRole = "Professional"
+    }
+);
+
+await _context.SaveChangesAsync();
 
         await CreateNotificationAsync(
     booking.CustomerId,
@@ -670,7 +758,17 @@ public async Task<IActionResult> CancelBooking(int id)
 
     booking.Status = BookingStatus.Cancelled;
 
-    await _context.SaveChangesAsync();
+await _context.BookingStatusHistories.AddAsync(
+    new BookingStatusHistory
+    {
+        BookingId = booking.Id,
+        Status = booking.Status.ToString(),
+        ChangedAt = DateTime.UtcNow,
+        ChangedByRole = "Customer"
+    }
+);
+
+await _context.SaveChangesAsync();
 
     await CreateNotificationAsync(
     booking.CustomerId,

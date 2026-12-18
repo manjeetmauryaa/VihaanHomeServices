@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   getBookingById,
+  getBookingStatusHistory,
   cancelBooking,
   submitProfessionalReview,
   getBookingReview,
   getProfessionalReviews,
   CustomerBooking,
+  BookingStatusHistory,
 } from "../../services/api";
 
 export default function BookingDetailsScreen() {
@@ -24,6 +26,7 @@ export default function BookingDetailsScreen() {
   const router = useRouter();
 
   const [booking, setBooking] = useState<CustomerBooking | null>(null);
+  const [statusHistory, setStatusHistory] = useState<BookingStatusHistory[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancelling, setCancelling] = useState(false);
@@ -119,6 +122,12 @@ async function handleSubmitReview() {
       try {
         const result = await getBookingById(Number(id));
         setBooking(result);
+        try {
+  const history = await getBookingStatusHistory(Number(id));
+  setStatusHistory(history);
+} catch (historyError) {
+  console.error("Unable to load booking status history:", historyError);
+}
         if (result.professionalId) {
   try {
     const ratingData = await getProfessionalReviews(
@@ -214,42 +223,72 @@ async function handleSubmitReview() {
   </Text>
 ) : (
   bookingStages.map((stage, index) => {
-    const currentIndex = bookingStages.findIndex(
-      (item) => item.key === booking.status
-    );
+  const currentIndex = bookingStages.findIndex(
+    (item) => item.key === booking.status
+  );
 
-    const isCompleted = index <= currentIndex;
+  const isCompleted = index <= currentIndex;
+  const isCurrent = index === currentIndex;
+  const isPast = index < currentIndex;
 
-    return (
-      <View key={stage.key} style={styles.timelineRow}>
-        <View style={styles.timelineIndicator}>
-          <View
-            style={[
-              styles.timelineDot,
-              isCompleted && styles.timelineDotActive,
-            ]}
-          />
-          {index !== bookingStages.length - 1 && (
-            <View
-              style={[
-                styles.timelineLine,
-                index < currentIndex && styles.timelineLineActive,
-              ]}
-            />
+  return (
+    <View key={stage.key} style={styles.timelineRow}>
+      <View style={styles.timelineIndicator}>
+        <View
+          style={[
+            styles.timelineDot,
+            isCompleted && styles.timelineDotActive,
+            isCurrent && styles.timelineDotCurrent,
+          ]}
+        >
+          {isPast && (
+            <Text style={styles.timelineCheck}>✓</Text>
           )}
         </View>
 
-        <Text
-          style={[
-            styles.timelineText,
-            isCompleted && styles.timelineTextActive,
-          ]}
-        >
-          {stage.label}
-        </Text>
+        {index !== bookingStages.length - 1 && (
+          <View
+            style={[
+              styles.timelineLine,
+              index < currentIndex && styles.timelineLineActive,
+            ]}
+          />
+        )}
       </View>
+
+     <View style={styles.timelineLabelContainer}>
+  <View style={styles.timelineLabelRow}>
+    <Text
+      style={[
+        styles.timelineText,
+        isCompleted && styles.timelineTextActive,
+      ]}
+    >
+      {stage.label}
+    </Text>
+
+    {isCurrent && (
+      <Text style={styles.timelineCurrentBadge}>
+        CURRENT
+      </Text>
+    )}
+  </View>
+
+  {(() => {
+    const stageHistory = statusHistory.find(
+      (item) => item.status === stage.key
     );
-  })
+
+    return stageHistory ? (
+      <Text style={styles.timelineTimestamp}>
+        {new Date(stageHistory.changedAt).toLocaleString()}
+      </Text>
+    ) : null;
+  })()}
+</View>
+    </View>
+  );
+})
 )}
 
 <View style={styles.divider} />
@@ -593,6 +632,50 @@ timelineDot: {
 timelineDotActive: {
   backgroundColor: "#142B52",
   borderColor: "#142B52",
+},
+
+timelineDotCurrent: {
+  width: 20,
+  height: 20,
+  borderRadius: 10,
+  borderWidth: 3,
+  borderColor: "#2563EB",
+  backgroundColor: "#DBEAFE",
+},
+
+timelineCheck: {
+  color: "#FFFFFF",
+  fontSize: 10,
+  fontWeight: "bold",
+  textAlign: "center",
+},
+
+timelineLabelContainer: {
+  flex: 1,
+  marginLeft: 12,
+  paddingBottom: 18,
+},
+
+timelineLabelRow: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+},
+
+timelineTimestamp: {
+  color: "#64748B",
+  fontSize: 11,
+  marginTop: 4,
+},
+
+timelineCurrentBadge: {
+  color: "#2563EB",
+  fontSize: 10,
+  fontWeight: "bold",
+  backgroundColor: "#DBEAFE",
+  paddingHorizontal: 9,
+  paddingVertical: 4,
+  borderRadius: 12,
 },
 
 timelineLine: {
