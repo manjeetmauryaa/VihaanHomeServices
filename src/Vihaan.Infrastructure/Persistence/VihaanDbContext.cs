@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Vihaan.Domain.Entities;
+using Vihaan.Domain.Enums;
 
 namespace Vihaan.Infrastructure.Persistence;
 
@@ -43,6 +44,18 @@ public class VihaanDbContext : DbContext
     Set<CustomerPushToken>();
 public DbSet<CustomerAddress> CustomerAddresses =>
     Set<CustomerAddress>();
+
+    public DbSet<CustomerWallet> CustomerWallets =>
+    Set<CustomerWallet>();
+
+public DbSet<WalletTransaction> WalletTransactions =>
+    Set<WalletTransaction>();
+
+public DbSet<CustomerReward> CustomerRewards =>
+    Set<CustomerReward>();
+
+public DbSet<RewardTransaction> RewardTransactions =>
+    Set<RewardTransaction>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -75,6 +88,14 @@ public DbSet<CustomerAddress> CustomerAddresses =>
         modelBuilder.Entity<ServiceBooking>()
             .Property(b => b.Price)
             .HasPrecision(10, 2);
+
+            modelBuilder.Entity<ServiceBooking>()
+    .Property(b => b.PaymentMethod)
+    .HasDefaultValue(PaymentMethod.CashOnDelivery);
+
+modelBuilder.Entity<ServiceBooking>()
+    .Property(b => b.PaymentStatus)
+    .HasDefaultValue(PaymentStatus.Pending);
 
             // Professional and ProfessionalService relationship
 modelBuilder.Entity<ProfessionalService>()
@@ -214,6 +235,77 @@ modelBuilder.Entity<BookingStatusHistory>()
 
 modelBuilder.Entity<BookingStatusHistory>()
     .HasIndex(h => new { h.BookingId, h.ChangedAt });
+
+
+
+        // Customer and Wallet: one wallet per customer
+        modelBuilder.Entity<CustomerWallet>()
+            .HasOne(w => w.Customer)
+            .WithOne(c => c.Wallet)
+            .HasForeignKey<CustomerWallet>(w => w.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<CustomerWallet>()
+            .HasIndex(w => w.CustomerId)
+            .IsUnique();
+
+        modelBuilder.Entity<CustomerWallet>()
+            .Property(w => w.Balance)
+            .HasPrecision(10, 2);
+
+        // Wallet transactions
+        modelBuilder.Entity<WalletTransaction>()
+            .HasOne(t => t.CustomerWallet)
+            .WithMany()
+            .HasForeignKey(t => t.CustomerWalletId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<WalletTransaction>()
+            .HasOne(t => t.Booking)
+            .WithMany()
+            .HasForeignKey(t => t.BookingId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<WalletTransaction>()
+            .Property(t => t.Amount)
+            .HasPrecision(10, 2);
+
+        modelBuilder.Entity<WalletTransaction>()
+            .Property(t => t.BalanceAfterTransaction)
+            .HasPrecision(10, 2);
+
+        modelBuilder.Entity<WalletTransaction>()
+            .Property(t => t.TransactionType)
+            .HasMaxLength(30);
+
+        // Customer and Rewards: one reward account per customer
+        modelBuilder.Entity<CustomerReward>()
+            .HasOne(r => r.Customer)
+            .WithOne(c => c.Reward)
+            .HasForeignKey<CustomerReward>(r => r.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<CustomerReward>()
+            .HasIndex(r => r.CustomerId)
+            .IsUnique();
+
+        // Reward transactions
+        modelBuilder.Entity<RewardTransaction>()
+            .HasOne(t => t.CustomerReward)
+            .WithMany()
+            .HasForeignKey(t => t.CustomerRewardId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RewardTransaction>()
+            .HasOne(t => t.Booking)
+            .WithMany()
+            .HasForeignKey(t => t.BookingId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RewardTransaction>()
+            .Property(t => t.TransactionType)
+            .HasMaxLength(30);
+
     }
 
     

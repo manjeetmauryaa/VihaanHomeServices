@@ -10,3 +10,15 @@
 /workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/refint/Vihaan.Domain.dll
 /workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.pdb
 /workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/ref/Vihaan.Domain.dll
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.deps.json
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.dll
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/bin/Debug/net10.0/Vihaan.Domain.pdb
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.AssemblyInfoInputs.cache
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.AssemblyInfo.cs
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.csproj.CoreCompileInputs.cache
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.sourcelink.json
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.dll
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/refint/Vihaan.Domain.dll
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/Vihaan.Domain.pdb
+/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/Debug/net10.0/ref/Vihaan.Domain.dll

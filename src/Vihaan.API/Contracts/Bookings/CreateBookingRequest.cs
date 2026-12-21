@@ -1,5 +1,6 @@
 
 using System.ComponentModel.DataAnnotations;
+using Vihaan.Domain.Enums;
 
 namespace Vihaan.API.Contracts.Bookings;
 
@@ -7,6 +8,9 @@ public class CreateBookingRequest
 {
     [Range(1, int.MaxValue)]
     public int ServiceId { get; set; }
+
+    public PaymentMethod PaymentMethod { get; set; }
+    = PaymentMethod.CashOnDelivery;
 
     public int? CustomerAddressId { get; set; }
 

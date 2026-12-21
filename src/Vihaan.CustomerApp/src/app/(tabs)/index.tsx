@@ -23,6 +23,7 @@ Bell,
 Search,
 X,
 Gift,
+Wallet
 } from "lucide-react-native";
 
 import { useCallback, useEffect, useState } from "react";
@@ -270,6 +271,33 @@ const handleTestPush = async () => {
             <Text style={styles.giftIcon}><Gift size={30} color="#D4AF37" /></Text>
           </View>
 
+
+{/* WALLET & REWARDS */}
+<View style={styles.walletRewardsRow}>
+  <TouchableOpacity
+    style={styles.walletShortcut}
+    onPress={() => router.push("/wallet")}
+  >
+    <Wallet size={25} color="#D4AF37" />
+    <View>
+      <Text style={styles.shortcutTitle}>My Wallet</Text>
+      <Text style={styles.shortcutSubtitle}>Balance & History</Text>
+    </View>
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    style={styles.rewardShortcut}
+    onPress={() => router.push("/wallet")}
+  >
+    <Gift size={25} color="#D4AF37" />
+    <View>
+      <Text style={styles.shortcutTitle}>Rewards</Text>
+      <Text style={styles.shortcutSubtitle}>Earn & Redeem Points</Text>
+    </View>
+  </TouchableOpacity>
+</View>
+
+
           {/* CATEGORIES */}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Categories</Text>
@@ -384,6 +412,64 @@ const handleTestPush = async () => {
               ))}
             </ScrollView>
           )}
+
+          {/* MEET OUR PROFESSIONALS */}
+<TouchableOpacity
+  style={{
+    backgroundColor: "#102542",
+    borderRadius: 16,
+    padding: 20,
+    marginTop: 24,
+    marginBottom: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  }}
+  onPress={() =>
+  router.push({
+    pathname: "/professionals" as any,
+  })
+}
+  activeOpacity={0.85}
+>
+  <View style={{ flex: 1 }}>
+    <Text
+      style={{
+        color: "#D4AF37",
+        fontSize: 11,
+        fontWeight: "800",
+        letterSpacing: 1,
+      }}
+    >
+      TRUSTED HOME EXPERTS
+    </Text>
+
+    <Text
+      style={{
+        color: "#FFFFFF",
+        fontSize: 19,
+        fontWeight: "800",
+        marginTop: 7,
+      }}
+    >
+      Meet Our Professionals
+    </Text>
+
+    <Text
+      style={{
+        color: "#DCE3ED",
+        fontSize: 12,
+        marginTop: 5,
+      }}
+    >
+      Explore experts and customer ratings
+    </Text>
+  </View>
+
+  <Text style={{ color: "#D4AF37", fontSize: 28, marginLeft: 10 }}>
+    →
+  </Text>
+</TouchableOpacity>
 
           <TouchableOpacity
   onPress={handleTestPush}
@@ -707,4 +793,41 @@ selectedCategory: {
   width: "100%",
   height: "100%",
 },
+
+
+  walletRewardsRow: {
+    flexDirection: "row",
+    gap: 12,
+    marginTop: 18,
+    marginBottom: 20,
+  },
+  walletShortcut: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    backgroundColor: "#102542",
+    padding: 14,
+    borderRadius: 14,
+  },
+  rewardShortcut: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    backgroundColor: "#102542",
+    padding: 14,
+    borderRadius: 14,
+  },
+  shortcutTitle: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  shortcutSubtitle: {
+    color: "#D1D5DB",
+    fontSize: 10,
+    marginTop: 4,
+  },
+
 });

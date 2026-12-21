@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj": {}
+    "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj": {}
   },
   "projects": {
-    "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj": {
+    "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
+        "projectUniqueName": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
         "projectName": "Vihaan.API",
-        "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
-        "packagesPath": "/home/codespace/.nuget/packages/",
-        "outputPath": "/workspaces/VihaanHomeServices/src/Vihaan.API/obj/",
+        "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
+        "packagesPath": "/Users/manjeetmaurya/.nuget/packages/",
+        "outputPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/codespace/.nuget/NuGet/NuGet.Config"
+          "/Users/manjeetmaurya/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -27,11 +27,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
-                "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
+              "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
+                "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
               },
-              "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
-                "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj"
+              "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
+                "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj"
               }
             }
           }
@@ -46,13 +46,17 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "DotNetEnv": {
+              "target": "Package",
+              "version": "[3.2.0, )"
+            },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
               "version": "[10.0.14, )"
@@ -87,7 +91,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -505,17 +509,17 @@
         }
       }
     },
-    "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
+    "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj",
+        "projectUniqueName": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj",
         "projectName": "Vihaan.Application",
-        "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj",
-        "packagesPath": "/home/codespace/.nuget/packages/",
-        "outputPath": "/workspaces/VihaanHomeServices/src/Vihaan.Application/obj/",
+        "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj",
+        "packagesPath": "/Users/manjeetmaurya/.nuget/packages/",
+        "outputPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/codespace/.nuget/NuGet/NuGet.Config"
+          "/Users/manjeetmaurya/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -528,8 +532,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/workspaces/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj": {
-                "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj"
+              "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj": {
+                "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj"
               }
             }
           }
@@ -544,7 +548,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -566,7 +570,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -844,17 +848,17 @@
         }
       }
     },
-    "/workspaces/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj": {
+    "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj",
+        "projectUniqueName": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj",
         "projectName": "Vihaan.Domain",
-        "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj",
-        "packagesPath": "/home/codespace/.nuget/packages/",
-        "outputPath": "/workspaces/VihaanHomeServices/src/Vihaan.Domain/obj/",
+        "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/Vihaan.Domain.csproj",
+        "packagesPath": "/Users/manjeetmaurya/.nuget/packages/",
+        "outputPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/codespace/.nuget/NuGet/NuGet.Config"
+          "/Users/manjeetmaurya/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -879,7 +883,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -901,7 +905,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1179,17 +1183,17 @@
         }
       }
     },
-    "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
+    "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj",
+        "projectUniqueName": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj",
         "projectName": "Vihaan.Infrastructure",
-        "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj",
-        "packagesPath": "/home/codespace/.nuget/packages/",
-        "outputPath": "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/obj/",
+        "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj",
+        "packagesPath": "/Users/manjeetmaurya/.nuget/packages/",
+        "outputPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/codespace/.nuget/NuGet/NuGet.Config"
+          "/Users/manjeetmaurya/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -1202,8 +1206,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
-                "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
+              "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
+                "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
               }
             }
           }
@@ -1218,7 +1222,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -1256,7 +1260,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

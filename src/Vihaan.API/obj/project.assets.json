@@ -30,6 +30,18 @@
           "lib/net8.0/Azure.Identity.dll": {}
         }
       },
+      "DotNetEnv/3.2.0": {
+        "type": "package",
+        "dependencies": {
+          "Superpower": "3.0.0"
+        },
+        "compile": {
+          "lib/netstandard2.0/DotNetEnv.dll": {}
+        },
+        "runtime": {
+          "lib/netstandard2.0/DotNetEnv.dll": {}
+        }
+      },
       "Humanizer.Core/2.14.1": {
         "type": "package",
         "compile": {
@@ -801,6 +813,19 @@
           "lib/net6.0/Newtonsoft.Json.dll": {}
         }
       },
+      "Superpower/3.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net5.0/Superpower.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net5.0/Superpower.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "System.ClientModel/1.8.0": {
         "type": "package",
         "dependencies": {
@@ -1058,6 +1083,20 @@
         "azureicon.png",
         "lib/net8.0/Azure.Identity.dll",
         "lib/netstandard2.0/Azure.Identity.dll"
+      ]
+    },
+    "DotNetEnv/3.2.0": {
+      "sha512": "2q+PD+aJcRW9QuRcIv4F8WbvEDxI6cwxzZJec2i45cBY4cAKCAoW4ZPkApJ7H82wr6Yfmxx/0kb1nLnRmZrGZA==",
+      "type": "package",
+      "path": "dotnetenv/3.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "README.md",
+        "dotnetenv.3.2.0.nupkg.sha512",
+        "dotnetenv.nuspec",
+        "lib/netstandard2.0/DotNetEnv.dll"
       ]
     },
     "Humanizer.Core/2.14.1": {
@@ -2676,6 +2715,22 @@
         "packageIcon.png"
       ]
     },
+    "Superpower/3.0.0": {
+      "sha512": "bjKbAYWePooCAvPxQq+3KnmcLfRggMyRoXmtBMlmCG71bdwBHrO6rmRJ2DRIodg5aztNcxeZXBUVWT+H+MZUhw==",
+      "type": "package",
+      "path": "superpower/3.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Superpower-White-400px.png",
+        "lib/net5.0/Superpower.dll",
+        "lib/net5.0/Superpower.xml",
+        "lib/netstandard2.0/Superpower.dll",
+        "lib/netstandard2.0/Superpower.xml",
+        "superpower.3.0.0.nupkg.sha512",
+        "superpower.nuspec"
+      ]
+    },
     "System.ClientModel/1.8.0": {
       "sha512": "AqRzhn0v29GGGLj/Z6gKq4lGNtvPHT4nHdG5PDJh9IfVjv/nYUVmX11hwwws1vDFeIAzrvmn0dPu8IjLtu6fAw==",
       "type": "package",
@@ -3001,6 +3056,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "DotNetEnv >= 3.2.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.14",
       "Microsoft.AspNetCore.OpenApi >= 10.0.14",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.14",
@@ -3009,19 +3065,19 @@
     ]
   },
   "packageFolders": {
-    "/home/codespace/.nuget/packages/": {}
+    "/Users/manjeetmaurya/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
+      "projectUniqueName": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
       "projectName": "Vihaan.API",
-      "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
-      "packagesPath": "/home/codespace/.nuget/packages/",
-      "outputPath": "/workspaces/VihaanHomeServices/src/Vihaan.API/obj/",
+      "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/Vihaan.API.csproj",
+      "packagesPath": "/Users/manjeetmaurya/.nuget/packages/",
+      "outputPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.API/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/codespace/.nuget/NuGet/NuGet.Config"
+        "/Users/manjeetmaurya/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -3034,11 +3090,11 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
-              "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
+            "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj": {
+              "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Application/Vihaan.Application.csproj"
             },
-            "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
-              "projectPath": "/workspaces/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj"
+            "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj": {
+              "projectPath": "/Users/manjeetmaurya/Projects/VihaanHomeServices/src/Vihaan.Infrastructure/Vihaan.Infrastructure.csproj"
             }
           }
         }
@@ -3053,13 +3109,17 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "10.0.300"
     },
     "frameworks": {
       "net10.0": {
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "DotNetEnv": {
+            "target": "Package",
+            "version": "[3.2.0, )"
+          },
           "Microsoft.AspNetCore.Authentication.JwtBearer": {
             "target": "Package",
             "version": "[10.0.14, )"
@@ -3094,7 +3154,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.301/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -3511,5 +3571,17 @@
         }
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

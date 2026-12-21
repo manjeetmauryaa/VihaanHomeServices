@@ -31,6 +31,10 @@ public class BookingsController : ControllerBase
 public async Task<IActionResult> CreateBooking(
     [FromBody] CreateBookingRequest request)
 {
+    if (!Enum.IsDefined(request.PaymentMethod))
+    {
+        return BadRequest("Invalid payment method.");
+    }
     var customerIdClaim = User.FindFirstValue(
         ClaimTypes.NameIdentifier
     );
@@ -101,7 +105,9 @@ public async Task<IActionResult> CreateBooking(
 
         Notes = request.Notes,
         Price = service.Price,
-        Status = BookingStatus.Pending
+        Status = BookingStatus.Pending,
+        PaymentMethod = request.PaymentMethod,
+        PaymentStatus = PaymentStatus.Pending,
     };
 
     await _context.ServiceBookings.AddAsync(newBooking);
@@ -281,6 +287,7 @@ public async Task<IActionResult> GetBookingStatusHistory(int id)
                 b.CustomerId,
                 CustomerName = b.Customer!.FullName,
                 b.ServiceId,
+                b.CustomerAddressId,
                 ServiceName = b.Service!.Name,
                 b.ScheduledAt,
                 b.AddressLine,

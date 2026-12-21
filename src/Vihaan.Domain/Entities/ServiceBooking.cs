@@ -32,6 +32,12 @@ public double? Longitude { get; set; }
     // Price captured when the booking is created.
     public decimal Price { get; set; }
 
+    public PaymentMethod PaymentMethod { get; set; }
+    = PaymentMethod.CashOnDelivery;
+
+public PaymentStatus PaymentStatus { get; set; }
+    = PaymentStatus.Pending;
+
     public BookingStatus Status { get; set; }
         = BookingStatus.Pending;
 

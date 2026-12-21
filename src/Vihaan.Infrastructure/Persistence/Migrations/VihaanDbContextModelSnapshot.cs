@@ -260,6 +260,63 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.ToTable("CustomerPushTokens");
                 });
 
+            modelBuilder.Entity("Vihaan.Domain.Entities.CustomerReward", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PointsBalance")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
+
+                    b.ToTable("CustomerRewards");
+                });
+
+            modelBuilder.Entity("Vihaan.Domain.Entities.CustomerWallet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Balance")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId")
+                        .IsUnique();
+
+                    b.ToTable("CustomerWallets");
+                });
+
             modelBuilder.Entity("Vihaan.Domain.Entities.Professional", b =>
                 {
                     b.Property<int>("Id")
@@ -354,6 +411,46 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.ToTable("ProfessionalServices");
                 });
 
+            modelBuilder.Entity("Vihaan.Domain.Entities.RewardTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BalanceAfterTransaction")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerRewardId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("CustomerRewardId");
+
+                    b.ToTable("RewardTransactions");
+                });
+
             modelBuilder.Entity("Vihaan.Domain.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
@@ -430,6 +527,16 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("PaymentMethod")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(2);
+
+                    b.Property<int>("PaymentStatus")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.Property<string>("PostalCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -493,6 +600,51 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.ToTable("ServiceCategories");
                 });
 
+            modelBuilder.Entity("Vihaan.Domain.Entities.WalletTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("BalanceAfterTransaction")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int?>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerWalletId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReferenceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("CustomerWalletId");
+
+                    b.ToTable("WalletTransactions");
+                });
+
             modelBuilder.Entity("Vihaan.Domain.Entities.BookingStatusHistory", b =>
                 {
                     b.HasOne("Vihaan.Domain.Entities.ServiceBooking", "Booking")
@@ -544,6 +696,28 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("Vihaan.Domain.Entities.CustomerReward", b =>
+                {
+                    b.HasOne("Vihaan.Domain.Entities.Customer", "Customer")
+                        .WithOne("Reward")
+                        .HasForeignKey("Vihaan.Domain.Entities.CustomerReward", "CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Vihaan.Domain.Entities.CustomerWallet", b =>
+                {
+                    b.HasOne("Vihaan.Domain.Entities.Customer", "Customer")
+                        .WithOne("Wallet")
+                        .HasForeignKey("Vihaan.Domain.Entities.CustomerWallet", "CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Vihaan.Domain.Entities.ProfessionalReview", b =>
                 {
                     b.HasOne("Vihaan.Domain.Entities.ServiceBooking", "Booking")
@@ -572,6 +746,24 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.Navigation("Professional");
 
                     b.Navigation("Service");
+                });
+
+            modelBuilder.Entity("Vihaan.Domain.Entities.RewardTransaction", b =>
+                {
+                    b.HasOne("Vihaan.Domain.Entities.ServiceBooking", "Booking")
+                        .WithMany()
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Vihaan.Domain.Entities.CustomerReward", "CustomerReward")
+                        .WithMany()
+                        .HasForeignKey("CustomerRewardId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("CustomerReward");
                 });
 
             modelBuilder.Entity("Vihaan.Domain.Entities.Service", b =>
@@ -618,6 +810,24 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.Navigation("Service");
                 });
 
+            modelBuilder.Entity("Vihaan.Domain.Entities.WalletTransaction", b =>
+                {
+                    b.HasOne("Vihaan.Domain.Entities.ServiceBooking", "Booking")
+                        .WithMany()
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Vihaan.Domain.Entities.CustomerWallet", "CustomerWallet")
+                        .WithMany()
+                        .HasForeignKey("CustomerWalletId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("CustomerWallet");
+                });
+
             modelBuilder.Entity("Vihaan.Domain.Entities.Customer", b =>
                 {
                     b.Navigation("Addresses");
@@ -625,6 +835,10 @@ namespace Vihaan.Infrastructure.Persistence.Migrations
                     b.Navigation("Bookings");
 
                     b.Navigation("PushTokens");
+
+                    b.Navigation("Reward");
+
+                    b.Navigation("Wallet");
                 });
 
             modelBuilder.Entity("Vihaan.Domain.Entities.ServiceCategory", b =>

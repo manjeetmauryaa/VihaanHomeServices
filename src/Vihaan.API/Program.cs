@@ -9,6 +9,13 @@ using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var razorpayEnvFile = Path.Combine(builder.Environment.ContentRootPath, ".env");
+if (builder.Environment.IsDevelopment() && File.Exists(razorpayEnvFile))
+{
+    DotNetEnv.Env.Load(razorpayEnvFile);
+    builder.Configuration.AddEnvironmentVariables();
+}
+
 builder.Services.AddControllers();
 builder.Services.AddHttpClient<Vihaan.API.Services.ExpoPushNotificationService>();
 builder.Services.AddRateLimiter(options =>
@@ -33,7 +40,10 @@ builder.Services.AddCors(options =>
     {
         policy
             .WithOrigins(
-                "https://stunning-computing-machine-x5p4xr9g4gjhpqrr-8081.app.github.dev"
+                "https://stunning-computing-machine-x5p4xr9g4gjhpqrr-8081.app.github.dev",
+                "http://localhost:8081",
+                "http://127.0.0.1:8081",
+                "http://192.168.1.54:8081"
             )
             .AllowAnyHeader()
             .AllowAnyMethod()

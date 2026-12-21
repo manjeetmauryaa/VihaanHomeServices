@@ -1,6 +1,5 @@
 import { getAccessToken } from "./authStorage";
-const API_BASE_URL =
-  "https://stunning-computing-machine-x5p4xr9g4gjhpqrr-5002.app.github.dev";
+const API_BASE_URL = "http://192.168.1.54:5001";
 
 export interface ServiceCategory {
   id: number;
@@ -82,7 +81,8 @@ export interface VerifyOtpResponse {
 
 export interface CreateBookingRequest {
   serviceId: number;
-  customerAddressId?: number;
+  paymentMethod: 1 | 2;
+  customerAddressId?: number; 
   scheduledAt: string;
   addressLine?: string;
   city?: string;
@@ -106,10 +106,18 @@ export interface BookingResponse {
   createdAt: string;
 }
 
+
 async function getApiData<T>(endpoint: string): Promise<T> {
+  const accessToken = await getAccessToken();
+
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     method: "GET",
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      ...(accessToken
+        ? { Authorization: `Bearer ${accessToken}` }
+        : {}),
+    },
   });
 
   if (!response.ok) {
@@ -118,6 +126,7 @@ async function getApiData<T>(endpoint: string): Promise<T> {
 
   return response.json() as Promise<T>;
 }
+
 
 async function authenticatedRequest<T>(
   endpoint: string,
@@ -311,7 +320,6 @@ export async function createBooking(
   if (!accessToken) {
     throw new Error("Please login before booking a service.");
   }
-
   const response = await fetch(`${API_BASE_URL}/api/bookings`, {
     method: "POST",
     headers: {
@@ -319,7 +327,9 @@ export async function createBooking(
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     },
+    
     body: JSON.stringify(booking),
+    
   });
 
   if (!response.ok) {
@@ -333,12 +343,80 @@ export async function createBooking(
   return response.json() as Promise<BookingResponse>;
 }
 
+export interface RazorpayOrder {
+  order_id: string;
+  amount: number;
+  currency: string;
+}
+
+export interface VerifyRazorpayPaymentRequest {
+  bookingId: number;
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+export async function createPaymentOrder(
+  bookingId: number
+): Promise<RazorpayOrder> {
+  const accessToken = await getAccessToken();
+
+  if (!accessToken) {
+    throw new Error("Please login before starting a payment.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/payments/create-order`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ bookingId }),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Unable to create payment order: ${response.status} - ${await response.text()}`
+    );
+  }
+
+  return response.json() as Promise<RazorpayOrder>;
+}
+
+export async function verifyRazorpayPayment(
+  payment: VerifyRazorpayPaymentRequest
+): Promise<void> {
+  const accessToken = await getAccessToken();
+
+  if (!accessToken) {
+    throw new Error("Please login to verify the payment.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/api/payments/verify-payment`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify(payment),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Payment verification failed: ${response.status} - ${await response.text()}`
+    );
+  }
+}
+
 
 export interface CustomerBooking {
   id: number;
   customerId: number;
   customerName: string;
   serviceId: number;
+  customerAddressId: number | null;
   serviceName: string;
   scheduledAt: string;
   addressLine: string;
@@ -751,6 +829,46 @@ export async function getProfessionalProfile(
   return response.json() as Promise<ProfessionalProfileResponse>;
 }
 
+export interface CustomerProfessional {
+  id: number;
+  fullName: string;
+  profileImageUrl: string | null;
+  experienceYears: number;
+  services: {
+    serviceId: number;
+    serviceName: string;
+  }[];
+  averageRating: number;
+  totalReviews: number;
+}
+
+export async function getCustomerProfessionals(): Promise<CustomerProfessional[]> {
+  const accessToken = await getAccessToken();
+
+  if (!accessToken) {
+    throw new Error("Please login to view professionals.");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/professionals/customer`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Unable to load professionals: ${response.status}`
+    );
+  }
+
+  return response.json() as Promise<CustomerProfessional[]>;
+}
+
 
 export async function registerPushToken(
   expoPushToken: string
@@ -813,6 +931,44 @@ export async function testPushNotification(): Promise<string> {
   const result = await response.json();
   return result.message;
 }
+
+
+
+export interface WalletSummary {
+  walletBalance: number;
+  rewardPoints: number;
+}
+
+export interface WalletTransaction {
+  id: number;
+  transactionType: string;
+  amount: number;
+  balanceAfterTransaction: number;
+  description: string | null;
+  createdAt: string;
+}
+
+export interface RewardTransaction {
+  id: number;
+  transactionType: string;
+  points: number;
+  balanceAfterTransaction: number;
+  description: string | null;
+  createdAt: string;
+}
+
+export async function getWalletSummary(): Promise<WalletSummary> {
+  return getApiData<WalletSummary>("/api/wallet/summary");
+}
+
+export async function getWalletTransactions(): Promise<WalletTransaction[]> {
+  return getApiData<WalletTransaction[]>("/api/wallet/transactions");
+}
+
+export async function getRewardTransactions(): Promise<RewardTransaction[]> {
+  return getApiData<RewardTransaction[]>("/api/wallet/rewards");
+}
+
 
 
 

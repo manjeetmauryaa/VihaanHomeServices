@@ -82,7 +82,8 @@ public async Task<IActionResult> GetProfessional(int id)
     return Ok(professional);
 }
 
-
+  
+  
     // POST: api/professionals
     [HttpPost]
     public async Task<IActionResult> CreateProfessional(

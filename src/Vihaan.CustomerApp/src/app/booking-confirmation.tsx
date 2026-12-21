@@ -4,259 +4,363 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
+  StatusBar,
+  Animated
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import {
-  CheckCircle2,
-  CalendarDays,
-  MapPin,
-  ClipboardList,
-  Home,
-} from "lucide-react-native";
+import { Check, ChevronLeft } from "lucide-react-native";
+import { useEffect, useRef } from "react";
 
 export default function BookingConfirmationScreen() {
   const router = useRouter();
 
-  const {
-    bookingId,
-    serviceName,
-    scheduledAt,
-    addressLine,
-    city,
-    postalCode,
-    price,
-    status,
-  } = useLocalSearchParams<{
+  const checkScale = useRef(new Animated.Value(0.3)).current;
+const checkOpacity = useRef(new Animated.Value(0)).current;
+
+useEffect(() => {
+  Animated.parallel([
+    Animated.spring(checkScale, {
+      toValue: 1,
+      friction: 4,
+      tension: 80,
+      useNativeDriver: true,
+    }),
+    Animated.timing(checkOpacity, {
+      toValue: 1,
+      duration: 450,
+      useNativeDriver: true,
+    }),
+  ]).start();
+}, []);
+
+  const { bookingId, scheduledAt } = useLocalSearchParams<{
     bookingId: string;
-    serviceName: string;
     scheduledAt: string;
-    addressLine: string;
-    city: string;
-    postalCode: string;
-    price: string;
-    status: string;
   }>();
 
-  const formattedDate = scheduledAt
-    ? new Date(scheduledAt).toLocaleString("en-IN", {
-        dateStyle: "medium",
-        timeStyle: "short",
-      })
-    : "Not available";
+  const bookingDate = scheduledAt ? new Date(scheduledAt) : null;
+
+  const formattedDate =
+    bookingDate && !isNaN(bookingDate.getTime())
+      ? bookingDate.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : "Not available";
+
+  const formattedTime =
+    bookingDate && !isNaN(bookingDate.getTime())
+      ? bookingDate.toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        })
+        .toUpperCase()
+      : "Not available";
+
+  const displayBookingId = `VH${String(bookingId || "").padStart(5, "0")}`;
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.successIcon}>
-        <CheckCircle2 size={64} color="#16803C" />
-      </View>
-
-      <Text style={styles.heading}>Booking Successful!</Text>
-      <Text style={styles.subtitle}>
-        Your service booking has been received successfully.
-      </Text>
-
-      <View style={styles.bookingCard}>
-        <Text style={styles.bookingLabel}>BOOKING ID</Text>
-        <Text style={styles.bookingId}>#{bookingId}</Text>
-
-        <View style={styles.divider} />
-
-        <View style={styles.detailRow}>
-          <ClipboardList size={21} color="#102542" />
-          <View style={styles.detailText}>
-            <Text style={styles.label}>Service</Text>
-            <Text style={styles.value}>{serviceName}</Text>
-          </View>
-        </View>
-
-        <View style={styles.detailRow}>
-          <CalendarDays size={21} color="#102542" />
-          <View style={styles.detailText}>
-            <Text style={styles.label}>Scheduled Date & Time</Text>
-            <Text style={styles.value}>{formattedDate}</Text>
-          </View>
-        </View>
-
-        <View style={styles.detailRow}>
-          <MapPin size={21} color="#102542" />
-          <View style={styles.detailText}>
-            <Text style={styles.label}>Service Address</Text>
-            <Text style={styles.value}>
-              {addressLine}, {city} - {postalCode}
-            </Text>
-          </View>
-        </View>
-
-        <View style={styles.divider} />
-
-        <View style={styles.summaryRow}>
-          <Text style={styles.label}>Booking Amount</Text>
-          <Text style={styles.amount}>
-            ₹{Number(price || 0).toLocaleString("en-IN")}
-          </Text>
-        </View>
-
-        <View style={styles.summaryRow}>
-          <Text style={styles.label}>Status</Text>
-          <Text style={styles.status}>{status}</Text>
-        </View>
-      </View>
-
-      <Text style={styles.info}>
-        You can check your booking details and updates from My Bookings.
-      </Text>
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
 
       <TouchableOpacity
-        style={styles.primaryButton}
+        style={styles.backButton}
         onPress={() => router.replace("/(tabs)")}
       >
-        <Home size={19} color="white" />
-        <Text style={styles.primaryButtonText}>Back to Home</Text>
+        <ChevronLeft size={25} color="#102542" />
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.secondaryButton}
-        onPress={() =>
-          router.replace({
-            pathname: "/booking-details/[id]",
-            params: { id: bookingId },
-          })
-        }
-      >
-        <Text style={styles.secondaryButtonText}>View Booking Details</Text>
-      </TouchableOpacity>
-    </ScrollView>
+      {/* SUCCESS ICON AND CELEBRATION */}
+      <View style={styles.celebration}>
+        <View style={[styles.confetti, styles.confetti1]} />
+        <View style={[styles.confetti, styles.confetti2]} />
+        <View style={[styles.confetti, styles.confetti3]} />
+        <View style={[styles.confetti, styles.confetti4]} />
+        <View style={[styles.confetti, styles.confetti5]} />
+        <View style={[styles.confetti, styles.confetti6]} />
+        <View style={[styles.confetti, styles.confetti7]} />
+        <View style={[styles.confetti, styles.confetti8]} />
+
+        <Animated.View
+  style={[
+    styles.successCircle,
+    {
+      opacity: checkOpacity,
+      transform: [{ scale: checkScale }],
+    },
+  ]}
+>
+          <View style={styles.innerCircle}>
+            <Check size={42} color="#D4AF37" strokeWidth={4} />
+          </View>
+
+
+        </Animated.View>
+      </View>
+
+      {/* CONFIRMATION MESSAGE */}
+      <Text style={styles.heading}>Booking Confirmed!</Text>
+
+      <Text style={styles.subtitle}>
+        Your booking has been placed{"\n"}successfully
+      </Text>
+
+      {/* BOOKING DETAILS */}
+      <View style={styles.bookingCard}>
+        <Text style={styles.bookingLabel}>Booking ID</Text>
+
+        <Text style={styles.bookingId}>
+          {displayBookingId}
+        </Text>
+
+        <View style={styles.detailsRow}>
+          <Text style={styles.detailValue}>{formattedDate}</Text>
+
+          <View style={styles.verticalDivider} />
+
+          <Text style={styles.detailValue}>{formattedTime}</Text>
+        </View>
+      </View>
+
+      {/* NOTIFICATION MESSAGE */}
+      <Text style={styles.info}>
+        We will notify you before we arrive
+      </Text>
+
+      <View style={styles.bottomSection}>
+        {/* TRACK BOOKING */}
+        <TouchableOpacity
+          style={styles.trackButton}
+          activeOpacity={0.85}
+          onPress={() =>
+            router.replace({
+              pathname: "/booking-details/[id]",
+              params: { id: bookingId },
+            })
+          }
+        >
+          <Text style={styles.trackButtonText}>Track Booking</Text>
+        </TouchableOpacity>
+
+        {/* BACK TO HOME */}
+        <TouchableOpacity
+          style={styles.homeButton}
+          onPress={() => router.replace("/(tabs)")}
+        >
+          <Text style={styles.homeButtonText}>Back to Home</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F7FA",
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 20,
+    paddingTop: 48,
   },
-  content: {
-    padding: 22,
-    paddingTop: 65,
-    paddingBottom: 40,
+
+  backButton: {
+    width: 36,
+    height: 36,
+    justifyContent: "center",
+    alignItems: "flex-start",
   },
-  successIcon: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    backgroundColor: "#E7F6EC",
+
+  celebration: {
+    height: 145,
     alignItems: "center",
     justifyContent: "center",
-    alignSelf: "center",
-    marginBottom: 20,
-  },
-  heading: {
-    fontSize: 27,
-    fontWeight: "bold",
-    color: "#102542",
-    textAlign: "center",
-  },
-  subtitle: {
-    fontSize: 15,
-    color: "#777",
-    textAlign: "center",
-    marginTop: 9,
-    marginBottom: 25,
-    lineHeight: 22,
-  },
-  bookingCard: {
-    backgroundColor: "white",
-    borderRadius: 16,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: "#E5EAF0",
-  },
-  bookingLabel: {
-    color: "#777",
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 1,
-  },
-  bookingId: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#102542",
     marginTop: 5,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: "#E8ECF1",
-    marginVertical: 18,
-  },
-  detailRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    marginBottom: 19,
-    gap: 12,
-  },
-  detailText: {
-    flex: 1,
-  },
-  label: {
-    color: "#777",
-    fontSize: 13,
-  },
-  value: {
-    color: "#102542",
-    fontSize: 15,
-    fontWeight: "600",
-    marginTop: 5,
-    lineHeight: 22,
-  },
-  summaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
     marginBottom: 12,
   },
-  amount: {
+
+  successCircle: {
+    width: 94,
+    height: 94,
+    borderRadius: 47,
+    backgroundColor: "#D4AF37",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 4,
+    elevation: 5,
+    shadowColor: "#102542",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+  },
+
+  innerCircle: {
+    flex: 1,
+    width: "100%",
+    borderRadius: 45,
+    backgroundColor: "#10376D",
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  confetti: {
+    position: "absolute",
+    width: 5,
+    height: 5,
+    borderRadius: 2,
+  },
+
+  confetti1: {
+    top: 12,
+    left: "22%",
+    backgroundColor: "#D4AF37",
+    transform: [{ rotate: "35deg" }],
+  },
+
+  confetti2: {
+    top: 34,
+    right: "17%",
+    backgroundColor: "#E58A42",
+  },
+
+  confetti3: {
+    top: 75,
+    left: "12%",
+    backgroundColor: "#D4AF37",
+  },
+
+  confetti4: {
+    bottom: 15,
+    right: "23%",
+    backgroundColor: "#10376D",
+  },
+
+  confetti5: {
+    top: 20,
+    right: "37%",
+    backgroundColor: "#E58A42",
+  },
+
+  confetti6: {
+    bottom: 24,
+    left: "27%",
+    backgroundColor: "#10376D",
+  },
+
+  confetti7: {
+    top: 65,
+    right: "9%",
+    backgroundColor: "#D4AF37",
+  },
+
+  confetti8: {
+    bottom: 30,
+    right: "12%",
+    backgroundColor: "#E58A42",
+  },
+
+  heading: {
+    fontSize: 25,
+    fontWeight: "800",
     color: "#102542",
-    fontSize: 20,
-    fontWeight: "bold",
-  },
-  status: {
-    color: "#16803C",
-    fontWeight: "bold",
-    fontSize: 14,
-  },
-  info: {
     textAlign: "center",
-    color: "#777",
-    fontSize: 13,
-    lineHeight: 21,
-    marginVertical: 22,
+    marginTop: 5,
   },
-  primaryButton: {
-    backgroundColor: "#102542",
-    borderRadius: 12,
-    padding: 16,
+
+  subtitle: {
+    fontSize: 14,
+    color: "#555555",
+    textAlign: "center",
+    lineHeight: 21,
+    marginTop: 7,
+    marginBottom: 23,
+  },
+
+  bookingCard: {
+    backgroundColor: "#F8F9FC",
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: "#D9DDE5",
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+    alignItems: "center",
+  },
+
+  bookingLabel: {
+    fontSize: 12,
+    color: "#555555",
+    fontWeight: "500",
+  },
+
+  bookingId: {
+    fontSize: 24,
+    fontWeight: "800",
+    color: "#102542",
+    marginTop: 3,
+    marginBottom: 13,
+  },
+
+  detailsRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 9,
+    width: "100%",
   },
-  primaryButtonText: {
-    color: "white",
-    fontSize: 16,
-    fontWeight: "bold",
+
+  detailValue: {
+    fontSize: 12,
+    color: "#263238",
+    fontWeight: "500",
+    paddingHorizontal: 12,
   },
-  secondaryButton: {
-    padding: 16,
+
+  verticalDivider: {
+    width: 1,
+    height: 17,
+    backgroundColor: "#C7CBD2",
+  },
+
+  info: {
+    fontSize: 12,
+    color: "#666666",
+    textAlign: "center",
+    marginTop: 23,
+  },
+
+  bottomSection: {
+    marginTop: "auto",
+    paddingBottom: 22,
+  },
+
+  trackButton: {
+    height: 52,
+    backgroundColor: "#10376D",
+    borderRadius: 28,
     alignItems: "center",
-    marginTop: 8,
+    justifyContent: "center",
+    elevation: 3,
+    shadowColor: "#102542",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
   },
-  secondaryButtonText: {
-    color: "#102542",
-    fontWeight: "600",
+
+  trackButtonText: {
+    color: "#FFFFFF",
     fontSize: 15,
+    fontWeight: "700",
+  },
+
+  homeButton: {
+    alignItems: "center",
+    paddingVertical: 15,
+  },
+
+  homeButtonText: {
+    color: "#10376D",
+    fontSize: 13,
+    fontWeight: "700",
   },
 });

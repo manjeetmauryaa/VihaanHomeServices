@@ -23,4 +23,10 @@ public class Customer
     
     public ICollection<CustomerAddress> Addresses { get; set; }
     = new List<CustomerAddress>();
+
+ public CustomerWallet? Wallet { get; set; }
+
+public CustomerReward? Reward { get; set; }
+
+    
 }

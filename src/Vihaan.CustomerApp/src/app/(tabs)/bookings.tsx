@@ -89,52 +89,77 @@ export default function BookingsScreen() {
             <Text style={styles.exploreButtonText}>Explore Services</Text>
           </TouchableOpacity>
         </View>
-      ) : (
+           ) : (
         <View style={styles.bookingList}>
           {bookings.map((booking) => (
-            <TouchableOpacity
-  key={booking.id}
-  style={styles.bookingCard}
-  activeOpacity={0.8}
-  onPress={() =>
-    router.push({
-  pathname: "/booking-details/[id]",
-  params: { id: booking.id.toString() },
-})
-  }
->
-              <View style={styles.cardHeader}>
-                <Text style={styles.serviceName}>{booking.serviceName}</Text>
-                <Text
-                  style={[
-                    styles.status,
-                    { color: getStatusColor(booking.status) },
-                  ]}
-                >
-                  {booking.status}
-                </Text>
-              </View>
+            <View key={booking.id} style={styles.bookingCard}>
+  <TouchableOpacity
+    activeOpacity={0.8}
+    onPress={() =>
+      router.push({
+        pathname: "/booking-details/[id]",
+        params: { id: booking.id.toString() },
+      })
+    }
+  >
+    <View style={styles.cardHeader}>
+      <Text style={styles.serviceName}>{booking.serviceName}</Text>
+      <Text
+        style={[
+          styles.status,
+          { color: getStatusColor(booking.status) },
+        ]}
+      >
+        {booking.status}
+      </Text>
+    </View>
 
-              <Text style={styles.bookingId}>Booking #{booking.id}</Text>
+    <Text style={styles.bookingId}>Booking #{booking.id}</Text>
 
-              <View style={styles.divider} />
+    <View style={styles.divider} />
 
-              <Text style={styles.detail}>
-                📅 {new Date(booking.scheduledAt).toLocaleString()}
-              </Text>
+    <Text style={styles.detail}>
+      📅 {new Date(booking.scheduledAt).toLocaleString()}
+    </Text>
 
-              <Text style={styles.detail}>
-                📍 {booking.addressLine}, {booking.city} - {booking.postalCode}
-              </Text>
+    <Text style={styles.detail}>
+      📍 {booking.addressLine}, {booking.city} - {booking.postalCode}
+    </Text>
 
-              <Text style={styles.price}>₹{booking.price}</Text>
+    <Text style={styles.price}>₹{booking.price}</Text>
 
-              {booking.professionalName ? (
-                <Text style={styles.detail}>
-                  Professional: {booking.professionalName}
-                </Text>
-              ) : null}
-            </TouchableOpacity>
+    {booking.professionalName ? (
+      <Text style={styles.detail}>
+        Professional: {booking.professionalName}
+      </Text>
+    ) : null}
+  </TouchableOpacity>
+
+  {booking.status.toLowerCase() === "completed" && (
+    <TouchableOpacity
+      style={{
+        backgroundColor: "#142B52",
+        padding: 12,
+        borderRadius: 8,
+        alignItems: "center",
+        marginTop: 10,
+      }}
+      onPress={() =>
+        router.push({
+          pathname: "/booking/[id]",
+          params: {
+            id: booking.serviceId.toString(),
+            customerAddressId: booking.customerAddressId?.toString() ?? "",
+          },
+        })
+      }
+    >
+      <Text style={{ color: "#FFFFFF", fontWeight: "bold" }}>
+        Book Again
+      </Text>
+    </TouchableOpacity>
+  )}
+            </View>
           ))}
         </View>
       )}

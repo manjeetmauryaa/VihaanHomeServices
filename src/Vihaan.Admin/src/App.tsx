@@ -1354,6 +1354,15 @@ function BookingTable({
   updateStatus,
   loading,
 }: BookingTableProps) {
+    const [currentPage, setCurrentPage] = useState(1)
+  const pageSize = 10
+
+  const totalPages = Math.ceil(bookings.length / pageSize)
+
+  const paginatedBookings = bookings.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
   return (
     <section className="table-card">
       <div className="table-heading">
@@ -1384,7 +1393,7 @@ function BookingTable({
               </tr>
             </thead>
             <tbody>
-              {bookings.map(booking => (
+              {paginatedBookings.map(booking => (
                 <tr key={booking.id}>
                   <td><strong>#{booking.id}</strong></td>
                   <td>
@@ -1478,6 +1487,41 @@ function BookingTable({
               ))}
             </tbody>
           </table>
+                </div>
+      )}
+
+      {!loading && bookings.length > 0 && (
+        <div className="pagination">
+          <span>
+            Showing {(currentPage - 1) * pageSize + 1}–
+            {Math.min(currentPage * pageSize, bookings.length)} of {bookings.length}
+          </span>
+
+          <div className="pagination-buttons">
+            <button
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(previous => previous - 1)}
+            >
+              Previous
+            </button>
+
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map(page => (
+              <button
+                key={page}
+                className={currentPage === page ? 'active-page' : ''}
+                onClick={() => setCurrentPage(page)}
+              >
+                {page}
+              </button>
+            ))}
+
+            <button
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage(previous => previous + 1)}
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
     </section>
